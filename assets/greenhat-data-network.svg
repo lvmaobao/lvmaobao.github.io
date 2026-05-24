@@ -1,0 +1,32 @@
+<svg width="1120" height="420" viewBox="0 0 1120 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1120" height="420" rx="28" fill="#0F241F"/>
+  <text x="72" y="76" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">数据网络覆盖</text>
+  <text x="72" y="110" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" fill="#B7C8C2">多源采集、统一结构、持续更新，为检索和监控提供基础</text>
+
+  <rect x="72" y="158" width="220" height="150" rx="22" fill="#173C34" stroke="#2D6B5C"/>
+  <text x="182" y="205" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">上百个</text>
+  <text x="182" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" fill="#CFE1DB">公开网站与垂直站点</text>
+  <text x="182" y="268" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#93AAA2">图文页、论坛、内容站</text>
+
+  <rect x="326" y="158" width="220" height="150" rx="22" fill="#173C34" stroke="#2D6B5C"/>
+  <text x="436" y="205" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">数千个</text>
+  <text x="436" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" fill="#CFE1DB">Telegram 公开群组</text>
+  <text x="436" y="268" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#93AAA2">频道、群组、历史消息</text>
+
+  <rect x="580" y="158" width="220" height="150" rx="22" fill="#173C34" stroke="#2D6B5C"/>
+  <text x="690" y="205" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">多个</text>
+  <text x="690" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" fill="#CFE1DB">社交媒体公开源</text>
+  <text x="690" y="268" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#93AAA2">图片、封面、帖子文本</text>
+
+  <rect x="834" y="158" width="220" height="150" rx="22" fill="#173C34" stroke="#2D6B5C"/>
+  <text x="944" y="205" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">持续增量</text>
+  <text x="944" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" fill="#CFE1DB">自动化同步</text>
+  <text x="944" y="268" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#93AAA2">去重、清洗、归档</text>
+
+  <path d="M72 352H1048" stroke="#2D6B5C" stroke-width="2"/>
+  <circle cx="72" cy="352" r="5" fill="#8DD7BE"/>
+  <circle cx="326" cy="352" r="5" fill="#8DD7BE"/>
+  <circle cx="580" cy="352" r="5" fill="#8DD7BE"/>
+  <circle cx="834" cy="352" r="5" fill="#8DD7BE"/>
+  <circle cx="1048" cy="352" r="5" fill="#8DD7BE"/>
+</svg>

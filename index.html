@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>绿帽宝｜人脸搜索与出现记录查询</title>
+  <meta name="description" content="绿帽宝支持通过一张人脸搜索她在哪些公开网站、Telegram 群组和社交媒体源出现过，数据源覆盖 Pornhub 等 100+ 网站。">
+  <meta name="theme-color" content="#0f241f">
+  <style>
+    :root {
+      --bg: #f7faf8;
+      --bg-deep: #0f241f;
+      --card: #ffffff;
+      --text: #182c27;
+      --muted: #60736d;
+      --line: #dce7e2;
+      --green: #1f6f5b;
+      --green-2: #38a77d;
+      --green-3: #e8f6f1;
+      --gold: #d7a645;
+      --shadow: 0 24px 70px rgba(16, 42, 35, .12);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 167, 125, .18), transparent 32%),
+        radial-gradient(circle at 92% 16%, rgba(215, 166, 69, .18), transparent 28%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 250, 248, .82);
+      border-bottom: 1px solid rgba(220, 231, 226, .75);
+    }
+
+    .nav-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #173c34, #38a77d);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 10px 26px rgba(31, 111, 91, .25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #173c34, #2c9f78);
+      box-shadow: 0 16px 36px rgba(31, 111, 91, .24);
+    }
+
+    .btn-secondary {
+      color: #173c34;
+      background: rgba(255, 255, 255, .78);
+      border-color: var(--line);
+    }
+
+    .hero {
+      padding: 86px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #1f6f5b;
+      background: rgba(232, 246, 241, .9);
+      border: 1px solid rgba(56, 167, 125, .18);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-2);
+      box-shadow: 0 0 0 6px rgba(56, 167, 125, .14);
+    }
+
+    h1 {
+      margin: 26px 0 22px;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -.06em;
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 660px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-note {
+      margin-top: 18px;
+      color: #71827d;
+      font-size: 13px;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 18px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(220, 231, 226, .9);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      display: block;
+      width: 100%;
+      border-radius: 24px;
+    }
+
+    .stats {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .72);
+      border-radius: 20px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      color: #173c34;
+      letter-spacing: -.03em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 10px 0 14px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px rgba(16, 42, 35, .06);
+    }
+
+    .card-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #173c34;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .wide-panel {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 34px;
+      align-items: center;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .wide-panel img {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 26px;
+      color: var(--muted);
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .72em;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green-2);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 26px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .plan {
+      position: relative;
+      padding: 30px;
+      border-radius: 28px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px rgba(16, 42, 35, .06);
+    }
+
+    .plan.featured {
+      color: #fff;
+      background: linear-gradient(145deg, #102a23, #1f6f5b);
+      border-color: transparent;
+      transform: translateY(-10px);
+      box-shadow: 0 28px 70px rgba(16, 42, 35, .25);
+    }
+
+    .plan h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .plan p {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+
+    .plan.featured p,
+    .plan.featured li {
+      color: rgba(255, 255, 255, .78);
+    }
+
+    .plan ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .plan li {
+      color: var(--muted);
+      padding-left: 20px;
+      position: relative;
+      font-size: 15px;
+    }
+
+    .plan li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .7em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .7;
+    }
+
+    .cta {
+      padding: 84px 0;
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      padding: 56px;
+      border-radius: 34px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(56, 167, 125, .55), transparent 30%),
+        linear-gradient(135deg, #0f241f, #173c34 55%, #1f6f5b);
+      box-shadow: 0 30px 80px rgba(16, 42, 35, .28);
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      bottom: -120px;
+      border-radius: 50%;
+      border: 60px solid rgba(255, 255, 255, .08);
+    }
+
+    .cta-box h2,
+    .cta-box p,
+    .cta-box .hero-actions {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-box p {
+      color: rgba(255, 255, 255, .78);
+      max-width: 680px;
+      font-size: 18px;
+    }
+
+    .footer {
+      padding: 34px 0 46px;
+      color: #7a8b86;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .wide-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .pricing {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .plan.featured {
+        transform: none;
+      }
+
+      .cta-box {
+        padding: 36px 26px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#">
+          <span class="brand-mark">绿</span>
+          <span>绿帽宝</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#data">数据网络</a>
+          <a href="#features">核心能力</a>
+          <a href="#why">为什么选择我们</a>
+          <a href="#plans">会员体系</a>
+        </nav>
+        <a class="btn btn-primary" href="https://t.me/lvmaobao666bot" target="_blank" rel="noopener">打开机器人</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">人脸搜索与出现记录查询</span>
+            <h1>上传一张人脸，搜索她在哪些网站出现过。</h1>
+            <p class="hero-lead">
+              绿帽宝通过人脸相似检索，帮助用户在 Pornhub 等 100+ 公开网站、Telegram 公开频道与群组、社交媒体公开内容中，快速查询目标人脸可能出现过的位置、来源链接、发布时间和相关上下文。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://t.me/lvmaobao666bot" target="_blank" rel="noopener">立即使用 Telegram Bot</a>
+              <a class="btn btn-secondary" href="#features">了解核心能力</a>
+            </div>
+            <div class="hero-note">支持人脸相似搜索、出现网站查询、来源追踪、订阅监控、增量数据同步。</div>
+
+            <div class="stats" aria-label="平台数据概览">
+              <div class="stat">
+                <strong>100+</strong>
+                <span>Pornhub 等 100+ 网站</span>
+              </div>
+              <div class="stat">
+                <strong>1000+</strong>
+                <span>Telegram 公开频道与群组</span>
+              </div>
+              <div class="stat">
+                <strong>持续增量</strong>
+                <span>自动化清洗、索引与归档</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <img src="assets/greenhat-platform-overview.svg" alt="绿帽宝平台概览">
+          </div>
+        </div>
+      </section>
+
+      <section id="data">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Data Network</div>
+            <h2>覆盖 Pornhub 等 100+ 网站、Telegram 与社交媒体公开内容。</h2>
+            <p class="section-desc">
+              平台不会只依赖单一站点或单一社群，而是通过多源交叉验证提高线索完整度。
+            </p>
+          </div>
+
+          <div class="wide-panel">
+            <div>
+              <h2>大规模公开数据索引</h2>
+              <p class="section-desc">
+                用户上传一张人脸后，系统可以在历史内容和最新增量内容中定位相似出现记录，并尽可能还原来源网站、发布时间、传播路径和相关上下文。
+              </p>
+              <ul class="list">
+                <li>Pornhub 等 100+ 公开网站与垂直内容站点</li>
+                <li>数千个 Telegram 公开频道与群组</li>
+                <li>多个社交媒体与内容平台公开数据源</li>
+                <li>人脸图片、视频封面、帖子文本、发布时间与来源链接</li>
+                <li>自动化爬取、去重、清洗、索引和归档流程</li>
+              </ul>
+            </div>
+            <img src="assets/greenhat-data-network.svg" alt="绿帽宝数据网络覆盖">
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Core Features</div>
+            <h2>围绕搜索、追踪和长期监控构建。</h2>
+            <p class="section-desc">
+              从一次图片检索，到持续订阅提醒，绿帽宝适合需要长期关注公开网络内容变化的用户。
+            </p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-number">1</div>
+              <h3>人脸相似检索</h3>
+              <p>上传一张人脸后自动提取视觉特征，在多个公开数据源中匹配相似出现记录。</p>
+            </article>
+            <article class="card">
+              <div class="card-number">2</div>
+              <h3>Telegram 频道索引</h3>
+              <p>记录频道名称、频道 ID、消息 ID、媒体文件、发布时间等结构化信息。</p>
+            </article>
+            <article class="card">
+              <div class="card-number">3</div>
+              <h3>多网站与社交源聚合</h3>
+              <p>持续维护网站适配器与社交媒体数据源，扩大可检索范围。</p>
+            </article>
+            <article class="card">
+              <div class="card-number">4</div>
+              <h3>订阅式监控</h3>
+              <p>创建订阅任务后，系统定期扫描新增数据，发现命中自动提醒。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container wide-panel">
+          <img src="assets/greenhat-user-flow.svg" alt="绿帽宝用户使用路径">
+          <div>
+            <div class="section-kicker">Workflow</div>
+            <h2>简单使用路径，适合持续使用。</h2>
+            <ul class="list">
+              <li>上传人脸图片或创建订阅任务</li>
+              <li>系统提取人脸视觉特征</li>
+              <li>跨来源进行相似匹配</li>
+              <li>聚合来源、时间、频道、摘要与相似度</li>
+              <li>新增命中时自动提醒</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="why">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Why Choose Us</div>
+            <h2>比普通搜索更广、更快、更有上下文。</h2>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature">
+              <h3>搜得更广</h3>
+              <p>跨站点、跨频道、跨社交源聚合，帮助用户从更大的公开数据范围中找到线索。</p>
+            </div>
+            <div class="feature">
+              <h3>更新更快</h3>
+              <p>支持增量同步和订阅监控，不需要每次从零扫描，新内容出现后更快纳入索引。</p>
+            </div>
+            <div class="feature">
+              <h3>结果更有上下文</h3>
+              <p>不只返回图片，还尽可能提供来源站点、原始链接、发布时间、频道信息、文本摘要和相似度。</p>
+            </div>
+            <div class="feature">
+              <h3>更适合长期使用</h3>
+              <p>订阅、提醒、历史记录、会员权益和后台分析，让平台适合长期监控和持续使用。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="plans">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Membership</div>
+            <h2>免费体验，加会员订阅。</h2>
+            <p class="section-desc">不同使用频率，对应不同会员权益。高峰期会员优先使用。</p>
+          </div>
+
+          <div class="pricing">
+            <article class="plan">
+              <h3>免费用户</h3>
+              <p>适合首次体验、低频查询。</p>
+              <ul>
+                <li>基础搜索体验</li>
+                <li>少量结果展示</li>
+                <li>快速了解平台效果</li>
+              </ul>
+            </article>
+            <article class="plan featured">
+              <h3>月卡会员</h3>
+              <p>适合持续使用、阶段性监控。</p>
+              <ul>
+                <li>更高搜索额度</li>
+                <li>更多订阅任务</li>
+                <li>更完整结果展示</li>
+                <li>高峰期优先使用</li>
+              </ul>
+            </article>
+            <article class="plan">
+              <h3>永久会员</h3>
+              <p>适合长期监控、高频使用。</p>
+              <ul>
+                <li>优先队列</li>
+                <li>长期权益</li>
+                <li>历史记录保存</li>
+                <li>新数据源优先体验</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container">
+          <div class="cta-box">
+            <h2>现在开始使用绿帽宝。</h2>
+            <p>
+              打开 Telegram 机器人，上传一张人脸即可开始查询她在哪些网站出现过。你也可以创建订阅任务，让系统持续关注新增相似内容。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://t.me/lvmaobao666bot" target="_blank" rel="noopener">打开 Telegram Bot</a>
+              <a class="btn btn-secondary" href="#data">查看数据网络</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>绿帽宝 人脸搜索与出现记录查询</span>
+        <span>Telegram: t.me/lvmaobao666bot</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+
+

@@ -1,0 +1,39 @@
+<svg width="1120" height="440" viewBox="0 0 1120 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1120" height="440" rx="28" fill="#FBFBF8"/>
+  <text x="72" y="76" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="30" font-weight="700" fill="#1F2D2A">用户使用路径</text>
+  <text x="72" y="110" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" fill="#687672">搜索一次，或建立长期订阅监控</text>
+
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1B2A26" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect x="80" y="170" width="160" height="96" rx="20" fill="#FFFFFF" stroke="#DCE5E1" filter="url(#shadow)"/>
+  <text x="160" y="210" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#173C34">上传图片</text>
+  <text x="160" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#687672">Telegram Bot 入口</text>
+
+  <rect x="300" y="170" width="160" height="96" rx="20" fill="#FFFFFF" stroke="#DCE5E1" filter="url(#shadow)"/>
+  <text x="380" y="210" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#173C34">特征提取</text>
+  <text x="380" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#687672">生成视觉向量</text>
+
+  <rect x="520" y="170" width="160" height="96" rx="20" fill="#FFFFFF" stroke="#DCE5E1" filter="url(#shadow)"/>
+  <text x="600" y="210" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#173C34">多库检索</text>
+  <text x="600" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#687672">跨来源相似匹配</text>
+
+  <rect x="740" y="170" width="160" height="96" rx="20" fill="#FFFFFF" stroke="#DCE5E1" filter="url(#shadow)"/>
+  <text x="820" y="210" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#173C34">结果聚合</text>
+  <text x="820" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="13" fill="#687672">来源、时间、相似度</text>
+
+  <rect x="960" y="170" width="80" height="96" rx="20" fill="#173C34" filter="url(#shadow)"/>
+  <text x="1000" y="210" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">返回</text>
+  <text x="1000" y="238" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="12" fill="#CFE1DB">线索</text>
+
+  <path d="M240 218H300" stroke="#9BAFAA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M460 218H520" stroke="#9BAFAA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M680 218H740" stroke="#9BAFAA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M900 218H960" stroke="#9BAFAA" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="300" y="318" width="520" height="58" rx="18" fill="#EAF5F1" stroke="#BFDCD2"/>
+  <text x="560" y="353" text-anchor="middle" font-family="Inter, Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="16" font-weight="700" fill="#173C34">可进一步创建订阅任务，持续监控新增命中并自动提醒</text>
+</svg>
